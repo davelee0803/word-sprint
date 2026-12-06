@@ -3,10 +3,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$root = Join-Path $PSScriptRoot "demo-app"
+$root = Join-Path $PSScriptRoot "docs"
 
 if (-not (Test-Path $root)) {
-  Write-Host "找不到 demo-app 資料夾：$root" -ForegroundColor Red
+  Write-Host "找不到 docs 資料夾：$root" -ForegroundColor Red
   exit 1
 }
 
