@@ -1,0 +1,23 @@
+/* 單字庫：之後可直接換成你的資料，或改成從 API 載入 */
+window.WORDS = [
+  { id: "abandon", word: "abandon", pos: "v.", meaning: "放棄；拋棄" },
+  { id: "benefit", word: "benefit", pos: "n./v.", meaning: "益處；受益" },
+  { id: "cautious", word: "cautious", pos: "adj.", meaning: "謹慎的" },
+  { id: "deliberate", word: "deliberate", pos: "adj.", meaning: "深思熟慮的；故意的" },
+  { id: "efficient", word: "efficient", pos: "adj.", meaning: "有效率的" },
+  { id: "fragile", word: "fragile", pos: "adj.", meaning: "易碎的；脆弱的" },
+  { id: "generous", word: "generous", pos: "adj.", meaning: "慷慨的" },
+  { id: "hesitate", word: "hesitate", pos: "v.", meaning: "猶豫" },
+  { id: "inevitable", word: "inevitable", pos: "adj.", meaning: "不可避免的" },
+  { id: "justify", word: "justify", pos: "v.", meaning: "證明……正當" },
+  { id: "maintain", word: "maintain", pos: "v.", meaning: "維持；保養" },
+  { id: "negotiate", word: "negotiate", pos: "v.", meaning: "協商；談判" },
+  { id: "obvious", word: "obvious", pos: "adj.", meaning: "明顯的" },
+  { id: "persuade", word: "persuade", pos: "v.", meaning: "說服" },
+  { id: "reluctant", word: "reluctant", pos: "adj.", meaning: "不情願的" },
+  { id: "significant", word: "significant", pos: "adj.", meaning: "重大的；顯著的" },
+  { id: "tolerate", word: "tolerate", pos: "v.", meaning: "容忍" },
+  { id: "urgent", word: "urgent", pos: "adj.", meaning: "緊急的" },
+  { id: "vulnerable", word: "vulnerable", pos: "adj.", meaning: "脆弱的；易受傷害的" },
+  { id: "witness", word: "witness", pos: "n./v.", meaning: "目擊者；目擊" },
+];

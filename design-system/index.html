@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paper Brutalism 設計系統示範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+</head>
+<body class="theme-paper">
+
+<!-- 跑馬燈 -->
+<div class="marquee">
+  <span class="badge badge-coral">公告</span>
+  <span>本週排行榜結算倒數 14 小時 22 分 · 一起把努力變成分數！</span>
+</div>
+
+<!-- 導覽列 -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <div class="brand">
+      <span class="brand-mark">📚</span>
+      <span>學得快 <span class="badge" style="margin-left:6px">108 課綱</span></span>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <button class="btn btn-secondary" onclick="document.getElementById('login-demo').scrollIntoView({behavior:'smooth'})">登入示範</button>
+      <button class="btn btn-primary">開始出題</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- Hero -->
+  <section class="section" style="padding-bottom:32px">
+    <span class="badge badge-coral">● 117 會考・學習準備中</span>
+    <h1 class="display" style="margin-top:18px">
+      把努力，<br /><span class="accent-text">變成分數</span>。
+    </h1>
+    <p class="muted" style="max-width:560px;margin-top:16px;font-size:1.05rem">
+      一個陪你準備會考與學測的讀書基地。符合 108 課綱的專屬題庫、每題詳解與思路提示、
+      每週排行榜歸零結算，和正在努力的同學一起穩穩上岸。
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+      <button class="btn btn-primary btn-lg">立即開始測驗</button>
+      <button class="btn btn-secondary btn-lg">錯題加強模式</button>
+      <button class="btn btn-gold btn-lg">📖 重點筆記</button>
+    </div>
+  </section>
+
+  <!-- 統計卡 -->
+  <section class="section" style="padding-top:0">
+    <div class="grid-3">
+      <div class="card card--hover" style="padding:20px">
+        <div class="dim" style="font-size:.8rem;font-weight:800">題庫總量</div>
+        <div style="font-size:2rem;font-weight:900;letter-spacing:-.04em">12,480<span style="font-size:1rem"> 題</span></div>
+      </div>
+      <div class="card card--hover" style="padding:20px">
+        <div class="dim" style="font-size:.8rem;font-weight:800">本週完成</div>
+        <div style="font-size:2rem;font-weight:900;letter-spacing:-.04em">328<span style="font-size:1rem"> 題</span></div>
+      </div>
+      <div class="card card--yellow" style="padding:20px">
+        <div class="dim" style="font-size:.8rem;font-weight:800">連續登入</div>
+        <div style="font-size:2rem;font-weight:900;letter-spacing:-.04em">7<span style="font-size:1rem"> 天 🔥</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 科目卡 -->
+  <section class="section" style="padding-top:0">
+    <h2 class="section-title">五大學科題庫</h2>
+    <p class="section-sub">每科都有單元重點、即時詳解與弱點抽題。</p>
+    <div class="grid-auto">
+      <article class="card card--hover subject-chinese" style="padding:20px">
+        <h3 style="font-size:1.15rem">📖 國文</h3>
+        <p style="font-size:.88rem;margin-top:6px">選文、閱讀素養、文言文斷句與成語辨析。</p>
+      </article>
+      <article class="card card--hover subject-english" style="padding:20px">
+        <h3 style="font-size:1.15rem">🎧 英語</h3>
+        <p style="font-size:.88rem;margin-top:6px">1200 / 4500 字彙、克漏字、圖表判讀與英聽。</p>
+      </article>
+      <article class="card card--hover subject-math" style="padding:20px">
+        <h3 style="font-size:1.15rem">📐 數學</h3>
+        <p style="font-size:.88rem;margin-top:6px">函數、幾何、機率統計與生活情境素養題。</p>
+      </article>
+      <article class="card card--hover subject-science" style="padding:20px">
+        <h3 style="font-size:1.15rem">🔬 自然</h3>
+        <p style="font-size:.88rem;margin-top:6px">理化、生物、地科與探究實作實驗題型。</p>
+      </article>
+      <article class="card card--hover subject-social" style="padding:20px">
+        <h3 style="font-size:1.15rem">🌏 社會</h3>
+        <p style="font-size:.88rem;margin-top:6px">歷史史料、地理圖析、公民法治與市場經濟。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 元件展示 -->
+  <section class="section" style="padding-top:0">
+    <div class="grid-2">
+      <!-- 測驗卡 -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <span class="badge badge-gold">第 3 題 / 10</span>
+          <span class="badge badge-green">自然</span>
+        </div>
+        <h3 style="font-size:1.05rem;line-height:1.5">下列關於植物光合作用的敘述，何者正確？</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+          <button class="quiz-option">A. 只在夜間進行</button>
+          <button class="quiz-option is-selected">B. 需要光能與二氧化碳</button>
+          <button class="quiz-option">C. 產物只有氧氣</button>
+          <button class="quiz-option">D. 不需要葉綠素</button>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <button class="btn btn-secondary" style="flex:1">上一題</button>
+          <button class="btn btn-primary" style="flex:2">下一題 →</button>
+        </div>
+      </div>
+
+      <!-- 按鈕與表單 -->
+      <div class="card card--yellow" style="display:flex;flex-direction:column;gap:14px">
+        <h3 style="font-size:1.05rem">元件速查</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge">預設</span>
+          <span class="badge badge-coral">珊瑚</span>
+          <span class="badge badge-gold">金黃</span>
+          <span class="badge badge-green">完成</span>
+          <span class="badge badge-blue">資訊</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary">主要</button>
+          <button class="btn btn-secondary">次要</button>
+          <button class="btn btn-navy">海軍藍</button>
+          <button class="btn btn-dashed">虛線</button>
+        </div>
+        <input class="input" type="text" placeholder="輸入暱稱，例如：努力的小高一" />
+        <select>
+          <option>國中會考模式</option>
+          <option>高中學測模式</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主題切換 -->
+  <section class="section" style="padding-top:0">
+    <h2 class="section-title">八套配色主題</h2>
+    <p class="section-sub">同一套元件，只換 CSS 變數就能整站換色。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap" id="themes">
+      <button class="btn btn-secondary" data-theme="paper">暖陽杏白</button>
+      <button class="btn btn-secondary" data-theme="matcha">抹茶</button>
+      <button class="btn btn-secondary" data-theme="soda">蘇打藍</button>
+      <button class="btn btn-secondary" data-theme="sakura">櫻花</button>
+      <button class="btn btn-secondary" data-theme="lavender">薰衣草</button>
+      <button class="btn btn-secondary" data-theme="lemon">檸檬</button>
+      <button class="btn btn-secondary" data-theme="oat">燕麥</button>
+      <button class="btn btn-secondary" data-theme="glacier">冰川</button>
+    </div>
+  </section>
+
+  <!-- 登入示範 -->
+  <section class="section" id="login-demo" style="padding-top:0">
+    <h2 class="section-title">登入卡片</h2>
+    <p class="section-sub">Google／LINE 官方 OAuth ＋ 訪客模式（此為靜態示意）。</p>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="login-card" style="margin:0 auto;border:0;box-shadow:none;background:transparent;max-width:400px">
+        <div class="login-logo">🎓</div>
+        <div>
+          <h2 class="login-title">學得快</h2>
+          <p class="login-sub">108 課綱專屬題庫・錯題加強・每週排行榜</p>
+        </div>
+        <div class="login-note">
+          <span>🛡️</span>
+          <span>跨手機與電腦資料雲端漫遊！登入驗證均以信箱為唯一基準，做題歷程與錯題本自動同步。</span>
+        </div>
+        <button class="btn btn-google btn-block" onclick="alert('導向 accounts.google.com 授權頁')">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15C6.23 6.85 8.88 4.75 12 4.75z"/>
+          </svg>
+          Google 登入
+        </button>
+        <button class="btn btn-line btn-block" onclick="alert('導向 access.line.me 授權頁')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+            <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.39.084.922.258 1.057.592.121.303.079.776.039 1.082l-.171 1.028c-.053.318-.256 1.246 1.092.679 1.348-.567 7.279-4.286 9.932-7.337C23.36 14.195 24 12.35 24 10.304z"/>
+          </svg>
+          LINE 登入
+        </button>
+        <button class="btn btn-dashed btn-block" style="flex-direction:column;gap:4px;padding:14px 20px">
+          <span>👤 訪客登入（免註冊直接練習）</span>
+          <span style="font-size:.73rem;color:#64748b;font-weight:700">僅本機儲存・不列入排行・不開放歷程進度</span>
+        </button>
+        <p style="text-align:center;font-size:.78rem;color:var(--dim);font-weight:700">
+          📜 查看《使用者服務條款與隱私權保護政策》
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal 示範 -->
+  <section class="section" style="padding-top:0">
+    <h2 class="section-title">Modal 對話框</h2>
+    <p class="section-sub">2.5px 粗框 + 10px 硬陰影，背後模糊遮罩。</p>
+    <button class="btn btn-primary" onclick="document.getElementById('demo-modal').style.display='flex'">開啟對話框</button>
+
+    <div class="modal-overlay" id="demo-modal" style="display:none">
+      <div class="modal-card">
+        <div class="modal-header">
+          <span>確認開始測驗？</span>
+          <button class="btn btn-secondary" style="padding:4px 10px" onclick="document.getElementById('demo-modal').style.display='none'">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="muted" style="font-size:.92rem">
+            你將開始「115 會考 · 數學 · 20 題 · 35 分鐘」模擬測驗。開始後計時器將立即啟動。
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="document.getElementById('demo-modal').style.display='none'">再想想</button>
+          <button class="btn btn-primary" onclick="document.getElementById('demo-modal').style.display='none'">開始測驗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="section" style="border-top:2px solid var(--ink);padding-bottom:60px">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+      <div class="brand"><span class="brand-mark">📚</span> 學得快</div>
+      <p class="dim" style="font-size:.82rem">Paper Brutalism Design System · 示範頁</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('themes').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-theme]');
+    if (!btn) return;
+    document.body.className = 'theme-' + btn.dataset.theme;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f8f3eb" />
+<title>單字衝刺站・Paper Brutalism 示範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<style>
+  .code-line {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    word-break: break-all;
+  }
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+  }
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 3000;
+    padding: 12px 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--r-full);
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+  .login-btn-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .login-btn-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.72;
+  }
+  .brand-mark { font-size: 1.1rem; }
+</style>
+</head>
+<body class="theme-paper">
+
+<!-- 跑馬燈 -->
+<div class="marquee" id="marquee">
+  <span class="badge badge-coral" style="flex-shrink:0">今日</span>
+  <span>8 個單字・3 分鐘・答錯自動進錯題本</span>
+</div>
+
+<!-- 導覽列 -->
+<nav class="navbar" id="topbar" hidden>
+  <div class="container navbar-inner">
+    <div class="brand">
+      <span class="brand-mark">📖</span>
+      <span>單字衝刺<span class="badge" style="margin-left:8px">英文</span></span>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <div id="user-chip" style="display:flex;align-items:center;gap:8px"></div>
+      <button class="btn btn-secondary" data-action="logout" style="padding:7px 14px;font-size:.82rem">登出</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 環境提醒（file:// 開啟時顯示） -->
+<div id="env-note" hidden style="padding:10px 16px;font-size:.82rem;font-weight:700;color:#8a5a00;background:#fff7d9;border-bottom:2px solid var(--ink);text-align:center">
+  ⚠️ 目前是用本機檔案／桌面預覽開啟（不是 http(s)），這個環境不會保存進度，重新整理後會消失。
+  部署到 http(s)（GitHub Pages 等）即可正常儲存與登入。
+</div>
+
+<!-- 登入畫面 -->
+<main class="container" id="screen-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">📖</div>
+      <div>
+        <h1 class="login-title">單字衝刺</h1>
+        <p class="login-sub">每天 8 個字・錯題自動複習・進度帶著走</p>
+      </div>
+
+      <div class="login-note">
+        <span>🛡️</span>
+        <span>登入後進度會綁定帳號；訪客模式只存在這台裝置，不會同步。</span>
+      </div>
+
+      <div id="login-error" hidden></div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <button class="btn btn-google btn-block" data-action="google">
+          <span class="login-btn-inner">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15C6.23 6.85 8.88 4.75 12 4.75z"/>
+            </svg>
+            <span style="text-align:left">
+              Google 登入
+              <span class="login-btn-sub" id="google-hint">使用 Google 帳號登入</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="btn btn-line btn-block" data-action="line">
+          <span class="login-btn-inner">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+              <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.39.084.922.258 1.057.592.121.303.079.776.039 1.082l-.171 1.028c-.053.318-.256 1.246 1.092.679 1.348-.567 7.279-4.286 9.932-7.337C23.36 14.195 24 12.35 24 10.304z"/>
+            </svg>
+            <span style="text-align:left">
+              LINE 登入
+              <span class="login-btn-sub" id="line-hint">使用 LINE 帳號登入</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="btn btn-dashed btn-block" data-action="guest" style="flex-direction:column;gap:4px;padding:14px 20px">
+          <span>👤 訪客登入（免註冊直接練習）</span>
+          <span style="font-size:.73rem;color:#64748b;font-weight:700">僅本機儲存・不跨裝置同步・不列入排行榜</span>
+        </button>
+      </div>
+
+      <p style="text-align:center;font-size:.76rem;color:var(--dim);font-weight:700;line-height:1.6">
+        登入即表示同意本站僅將資料用於儲存學習進度。<br />
+        Google／LINE 登入由官方 OAuth 頁面處理，本站不會取得你的密碼。
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- 主應用 -->
+<main class="container" id="screen-app" hidden>
+  <div id="view"></div>
+</main>
+
+<!-- 設定說明 Modal -->
+<div class="modal-overlay" id="setup-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <div class="modal-header">
+      <span id="setup-title">設定登入</span>
+      <button class="btn btn-secondary" style="padding:4px 10px" data-action="close-setup" aria-label="關閉">✕</button>
+    </div>
+    <div class="modal-body" id="setup-body"></div>
+    <div class="modal-footer" style="flex-wrap:wrap">
+      <button class="btn btn-secondary" data-action="close-setup">稍後再說</button>
+      <button class="btn btn-primary" data-action="demo-login" data-provider="google" id="setup-demo-btn">
+        先用示範帳號體驗
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

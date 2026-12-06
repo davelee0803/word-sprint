@@ -1,0 +1,10 @@
+# 與網站無關的本機資料，不要上傳
+fydeos-install-shots/
+
+# 系統檔
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日誌
+*.log
