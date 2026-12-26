@@ -372,3 +372,14 @@ Context 管理策略（新增）
 
 新網站若需要登入，提供 **Google + LINE + 訪客模式** 三種入口，  
 實作方式與安全檢查見 `design-system/auth-google-line.md`。
+
+## GitHub 專案慣例（固定）
+
+- GitHub 帳號 `davelee0803`，`gh` CLI 已登入（HTTPS，scope：repo）。
+- **每專案一個 Repo**：新專案不要塞進本 repo 的子資料夾；在本機另開資料夾，
+  用 `gh repo create <name> --private --source=. --push` 建 repo 並推送，
+  或 `gh repo clone davelee0803/<name>` 拉下來開發，改完 commit + push。
+- 本 repo（`word-sprint`）只放本站與 `design-system/`，第三方 clone（如
+  `study-stack/`，上游 junxi-lab/study-stack）加入 `.gitignore`，不入本 repo。
+- 機密（token、.env）絕不上傳；`.gitignore` 先擋 `node_modules/`、`.env*`。
+- 推送前跑 `git status` 確認範圍，小步 commit（一個主題一個 commit）。

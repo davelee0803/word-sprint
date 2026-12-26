@@ -1,6 +1,9 @@
 # 與網站無關的本機資料，不要上傳
 fydeos-install-shots/
 
+# 第三方 clone（junxi-lab/study-stack），已在上游 GitHub，不入本 repo
+study-stack/
+
 # 系統檔
 .DS_Store
 Thumbs.db
